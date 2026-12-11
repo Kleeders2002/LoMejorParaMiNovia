@@ -1,0 +1,29 @@
+/* ============================================================
+   LETTER — Carta de amor (texto original de la página)
+   ============================================================ */
+
+.letter {
+    overflow: hidden;
+}
+
+.letter__body p {
+    font-size: clamp(1rem, 2.6vw, 1.2rem);
+    font-weight: 300;
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.letter__body p:last-child {
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.letter__body strong {
+    color: var(--clr-blush);
+    font-weight: 500;
+    text-shadow: 0 0 15px var(--clr-hot);
+}

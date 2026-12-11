@@ -1,0 +1,178 @@
+/* ============================================================
+   CALENDAR — Calendario navegable de recuerdos (jul 2025 → dic 2026)
+   ============================================================ */
+
+.calendar {
+    overflow: hidden;
+}
+
+.calendar__title-accent {
+    display: block;
+    font-size: 0.65em;
+    opacity: 0.9;
+}
+
+.calendar__hint {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 26px;
+}
+
+.calendar__hint-heart {
+    color: #ffffff;
+    text-shadow: 0 0 8px var(--clr-hot);
+    font-size: 1.1em;
+}
+
+.calendar__noscript {
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* ---------- Barra de navegación del mes ---------- */
+
+.cal__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cal__title {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--clr-blush);
+    text-shadow: 0 0 18px rgba(255, 20, 68, 0.5);
+    text-transform: capitalize;
+}
+
+.cal__nav,
+.cal__today {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s var(--ease-soft), transform 0.25s var(--ease-soft), opacity 0.25s;
+}
+
+.cal__nav {
+    width: 42px;
+    height: 42px;
+    font-size: 1.4rem;
+    padding-bottom: 4px;
+}
+
+.cal__nav:hover:not(:disabled),
+.cal__today:hover {
+    background: rgba(255, 23, 68, 0.45);
+    transform: scale(1.08);
+}
+
+.cal__nav:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+.cal__today {
+    font-size: 0.85rem;
+    padding: 9px 18px;
+    margin-top: 18px;
+}
+
+.cal__actions {
+    text-align: center;
+}
+
+/* ---------- Rejilla del mes ---------- */
+
+.cal__weekdays,
+.cal__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.cal__weekday {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    padding-bottom: 6px;
+}
+
+.cal__day {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: clamp(0.8rem, 2.4vw, 0.95rem);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.cal__day--out {
+    visibility: hidden;
+}
+
+/* Día con recuerdo: clicable */
+.cal__day--memory {
+    border: none;
+    font-family: inherit;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(255, 23, 68, 0.9), rgba(220, 20, 60, 0.75));
+    box-shadow: 0 6px 16px rgba(255, 23, 68, 0.35);
+    transition: transform 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
+}
+
+.cal__day--memory:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 26px rgba(255, 23, 68, 0.6);
+}
+
+.cal__day--memory:focus-visible {
+    outline: 2px solid var(--clr-blush);
+    outline-offset: 2px;
+}
+
+.cal__heart {
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    font-size: 0.55em;
+    color: var(--clr-blush);
+    text-shadow: 0 0 6px var(--clr-hot);
+}
+
+/* Día actual */
+.cal__day--today {
+    box-shadow: inset 0 0 0 2px rgba(255, 209, 102, 0.9), 0 0 14px rgba(255, 209, 102, 0.35);
+    font-weight: 500;
+    color: var(--clr-gold);
+}
+
+.cal__day--memory.cal__day--today {
+    color: #fff;
+}
+
+@media (max-width: 480px) {
+    .cal__grid,
+    .cal__weekdays {
+        gap: 4px;
+    }
+    .cal__day {
+        border-radius: 9px;
+    }
+}

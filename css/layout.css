@@ -1,0 +1,37 @@
+/* ============================================================
+   LAYOUT — Estructura vertical de la página y ritmo entre secciones
+   ============================================================ */
+
+.page {
+    position: relative;
+    z-index: 2;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+main section {
+    padding: 48px clamp(24px, 5vw, 56px);
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 24px 10px 40px;
+        gap: 26px;
+    }
+    main {
+        gap: 26px;
+    }
+    main section {
+        padding: 32px 18px;
+    }
+}

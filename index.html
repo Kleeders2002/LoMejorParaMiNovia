@@ -4,563 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestros Momentos Mágicos</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <meta name="description" content="Nuestra historia de amor: días juntos, calendario de recuerdos y nuestra canción.">
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #8B0000 0%, #DC143C 25%, #FF1744 50%, #C62828 75%, #B71C1C 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            animation: backgroundPulse 10s ease-in-out infinite;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
-        @keyframes backgroundPulse {
-            0%, 100% { 
-                background: linear-gradient(135deg, #8B0000 0%, #DC143C 25%, #FF1744 50%, #C62828 75%, #B71C1C 100%); 
-                filter: brightness(1);
-            }
-            50% { 
-                background: linear-gradient(135deg, #B71C1C 0%, #FF1744 25%, #DC143C 50%, #8B0000 75%, #660000 100%); 
-                filter: brightness(1.1);
-            }
-        }
-
-        /* Partículas de corazones flotantes */
-        .hearts-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .floating-heart {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.7);
-            animation: floatHeart 18s infinite linear;
-            font-size: 22px;
-            filter: drop-shadow(0 0 8px rgba(255, 20, 68, 0.6));
-        }
-
-        @keyframes floatHeart {
-            0% { 
-                transform: translateY(100vh) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            15% { opacity: 0.8; }
-            85% { opacity: 0.8; }
-            100% { 
-                transform: translateY(-100vh) translateX(150px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Pétalos de rosa más suaves */
-        .petals-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .petal {
-            position: absolute;
-            width: 12px;
-            height: 12px;
-            background: radial-gradient(ellipse at center, #FFB6C1, #FF69B4, #FF1744);
-            border-radius: 50% 0 50% 0;
-            animation: fallPetal 15s infinite linear;
-            opacity: 0.6;
-            filter: blur(0.5px);
-        }
-
-        @keyframes fallPetal {
-            0% { 
-                transform: translateY(-100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { 
-                transform: translateY(100vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        .container {
-            position: relative;
-            z-index: 2;
-            padding: 30px 20px;
-            text-align: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .main-content {
-            background: rgba(139, 0, 0, 0.2);
-            border-radius: 40px;
-            padding: 60px 45px;
-            margin: 20px;
-            backdrop-filter: blur(25px);
-            max-width: 900px;
-            box-shadow: 
-                0 40px 80px rgba(0, 0, 0, 0.5),
-                inset 0 2px 0 rgba(255, 255, 255, 0.3),
-                0 0 60px rgba(255, 20, 68, 0.4);
-            position: relative;
-            z-index: 2;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .main-content::before {
-            content: '';
-            position: absolute;
-            top: -3px;
-            left: -3px;
-            right: -3px;
-            bottom: -3px;
-            background: linear-gradient(45deg, #FF1744, #DC143C, #8B0000, #B71C1C, #FF1744);
-            border-radius: 42px;
-            z-index: -1;
-            animation: borderGlow 4s ease-in-out infinite;
-        }
-
-        @keyframes borderGlow {
-            0%, 100% { 
-                opacity: 0.6; 
-                transform: scale(1);
-            }
-            50% { 
-                opacity: 1; 
-                transform: scale(1.02);
-            }
-        }
-
-        .title {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.2em;
-            background: linear-gradient(135deg, #FFB6C1, #FF69B4, #FF1744, #DC143C, #FFB6C1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 40px;
-            font-weight: 400;
-            line-height: 1.3;
-            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
-            animation: titleFloat 6s ease-in-out infinite;
-            filter: drop-shadow(0 0 15px rgba(255, 20, 68, 0.5));
-        }
-
-        @keyframes titleFloat {
-            0%, 100% { 
-                transform: translateY(0) scale(1); 
-                filter: drop-shadow(0 0 15px rgba(255, 20, 68, 0.5));
-            }
-            50% { 
-                transform: translateY(-8px) scale(1.03); 
-                filter: drop-shadow(0 0 25px rgba(255, 20, 68, 0.8));
-            }
-        }
-
-        .date-highlight {
-            color: #FFB6C1;
-            font-weight: 600;
-            text-shadow: 0 0 20px #FF1744;
-            animation: dateGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes dateGlow {
-            0%, 100% { 
-                color: #FFB6C1; 
-                text-shadow: 0 0 20px #FF1744;
-            }
-            50% { 
-                color: #FF69B4; 
-                text-shadow: 0 0 30px #FF1744, 0 0 40px #FFB6C1;
-            }
-        }
-
-        .love-message {
-            font-size: 20px;
-            color: rgba(255, 255, 255, 0.95);
-            line-height: 2;
-            margin: 50px 0;
-            font-weight: 300;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
-            background: rgba(255, 255, 255, 0.08);
-            padding: 40px;
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(15px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .love-message::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            animation: shimmer 4s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        .love-message p {
-            margin-bottom: 25px;
-            animation: textGlow 8s ease-in-out infinite;
-        }
-
-        @keyframes textGlow {
-            0%, 100% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); }
-            50% { text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 20, 68, 0.3); }
-        }
-
-        .love-message strong {
-            color: #FFB6C1;
-            text-shadow: 0 0 15px #FF1744;
-            font-weight: 500;
-        }
-
-        .heart {
-            color: #FFB6C1;
-            animation: passionateHeartbeat 2s infinite;
-            display: inline-block;
-            filter: drop-shadow(0 0 12px #FF1744);
-            margin: 0 5px;
-        }
-
-        @keyframes passionateHeartbeat {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.4) rotate(-8deg); }
-            75% { transform: scale(1.2) rotate(8deg); }
-        }
-
-        .bottom-message {
-            background: linear-gradient(135deg, rgba(255, 23, 68, 0.9), rgba(220, 20, 60, 0.8));
-            color: white;
-            padding: 35px;
-            border-radius: 30px;
-            margin-top: 40px;
-            box-shadow: 
-                0 25px 50px rgba(255, 23, 68, 0.4),
-                inset 0 2px 0 rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .bottom-message::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
-            animation: pulseEffect 4s ease-in-out infinite;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-        }
-
-        @keyframes pulseEffect {
-            0%, 100% { width: 0; height: 0; opacity: 0; }
-            50% { width: 200px; height: 200px; opacity: 1; }
-        }
-
-        .bottom-message h3 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2.2em;
-            margin-bottom: 20px;
-            font-weight: 600;
-            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
-            animation: messageFloat 5s ease-in-out infinite;
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes messageFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-
-        .bottom-message p {
-            font-size: 18px;
-            font-weight: 300;
-            line-height: 1.8;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-            position: relative;
-            z-index: 1;
-            animation: textShimmer 6s ease-in-out infinite;
-        }
-
-        @keyframes textShimmer {
-            0%, 100% { opacity: 0.95; }
-            50% { opacity: 1; text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.3); }
-        }
-
-        /* Efectos adicionales románticos */
-        .sparkle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background: radial-gradient(circle, white, rgba(255, 105, 180, 0.8));
-            border-radius: 50%;
-            animation: sparkle 5s infinite;
-        }
-
-        @keyframes sparkle {
-            0%, 100% { 
-                opacity: 0; 
-                transform: scale(0) rotate(0deg); 
-            }
-            50% { 
-                opacity: 1; 
-                transform: scale(1.5) rotate(180deg); 
-            }
-        }
-
-        .musical-notes {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 24px;
-            animation: floatNotes 12s infinite linear;
-            pointer-events: none;
-        }
-
-        @keyframes floatNotes {
-            0% { 
-                transform: translateY(100vh) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { 
-                transform: translateY(-100vh) translateX(80px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .main-content {
-                margin: 15px 10px;
-                padding: 40px 30px;
-            }
-            
-            .title {
-                font-size: 2.5em;
-                margin-bottom: 30px;
-            }
-
-            .love-message {
-                font-size: 18px;
-                padding: 30px 25px;
-                margin: 40px 0;
-            }
-
-            .bottom-message h3 {
-                font-size: 1.8em;
-            }
-
-            .bottom-message p {
-                font-size: 16px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 20px 10px;
-            }
-            
-            .main-content {
-                padding: 35px 20px;
-                margin: 10px 5px;
-            }
-            
-            .title {
-                font-size: 2.2em;
-            }
-
-            .love-message {
-                font-size: 16px;
-                padding: 25px 20px;
-            }
-
-            .bottom-message {
-                padding: 25px 20px;
-            }
-        }
-    </style>
+    <!-- Estilos por componente: un archivo por pieza de la interfaz -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/counter.css">
+    <link rel="stylesheet" href="css/letter.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/song.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/particles.css">
 </head>
 <body>
-    <div class="hearts-container" id="heartsContainer"></div>
-    <div class="petals-container" id="petalsContainer"></div>
-    
-    <div class="container">
-        <div class="main-content">
-            <h1 class="title">
-                <span class="date-highlight">Agosto</span> <span class="heart">💕</span>
-                <br>Nuestro Mes
+    <!-- Capa de partículas (corazones, pétalos, notas, destellos) -->
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <div class="page">
+
+        <!-- ============ HERO ============ -->
+        <header class="hero glass-card">
+            <h1 class="hero__title">
+                <span class="hero__highlight">Agosto</span> <span class="heart-pulse">💕</span><br>
+                Nuestro Mes
             </h1>
-            
-            <div class="love-message">
-                <p>
-                    <strong>Cantarte esa canción definitivamente ha sido una de las mejores experiencias que he vivido en mi vida.</strong>
-                </p>
-                <p>
-                    El <span class="date-highlight">4 de Agosto</span> y el <span class="date-highlight">14 de Agosto</span> serán días que jamás olvidaré <span class="heart">💖</span>
-                </p>
-                <p>
-                    Hay cosas que se deben vivir con la persona indicada, y estas definitivamente son unas de esas...
-                </p>
-                <p>
-                    <strong>Contigo todo cobra sentido, mi amor</strong> <span class="heart">💕</span>
-                </p>
-            </div>
-            
-            <div class="bottom-message">
-                <h3>Nuestra canción está lista...</h3>
-                <div class="audio-container">
-                    <audio controls preload="metadata" style="width: 100%; margin: 20px 0; border-radius: 15px; background: rgba(255, 255, 255, 0.1);">
+            <p class="hero__sub">Nuestra historia, día por día</p>
+        </header>
+
+        <main>
+
+            <!-- ============ CONTADOR DE DÍAS JUNTOS ============ -->
+            <section class="counter glass-card" aria-label="Días que llevamos juntos">
+                <p class="counter__label">Llevamos juntos</p>
+                <p class="counter__days" id="counter-days">0</p>
+                <p class="counter__caption">días <span class="heart-pulse">❤️</span></p>
+                <p class="counter__clock" id="counter-clock">00 h 00 m 00 s</p>
+                <p class="counter__since" id="counter-since"></p>
+            </section>
+
+            <!-- ============ CARTA ============ -->
+            <section class="letter glass-card" aria-label="Carta de amor">
+                <h2 class="section-title">Una carta para ti</h2>
+                <div class="letter__body">
+                    <p><strong>Cantarte esa canción definitivamente ha sido una de las mejores experiencias que he vivido en mi vida.</strong></p>
+                    <p>El <span class="date-highlight">4 de Agosto</span> y el <span class="date-highlight">14 de Agosto</span> serán días que jamás olvidaré <span class="heart-pulse">💖</span></p>
+                    <p>Hay cosas que se deben vivir con la persona indicada, y estas definitivamente son unas de esas...</p>
+                    <p><strong>Contigo todo cobra sentido, mi amor</strong> <span class="heart-pulse">💕</span></p>
+                </div>
+            </section>
+
+            <!-- ============ CALENDARIO DE RECUERDOS ============ -->
+            <section class="calendar glass-card" aria-label="Calendario de recuerdos">
+                <h2 class="section-title">Nuestro calendario <span class="calendar__title-accent">de recuerdos</span></h2>
+                <p class="calendar__hint">Toca los días marcados con <span class="calendar__hint-heart" aria-hidden="true">♥</span> para revivir cada momento</p>
+                <div id="calendar-root"></div>
+                <noscript><p class="calendar__noscript">Activa JavaScript para ver el calendario.</p></noscript>
+            </section>
+
+            <!-- ============ NUESTRA CANCIÓN ============ -->
+            <section class="song glass-card" aria-label="Nuestra canción">
+                <h2 class="section-title">Nuestra canción está lista...</h2>
+                <div class="song__player">
+                    <audio controls preload="metadata">
                         <source src="cancion-instrumental.mp3" type="audio/mpeg">
                         Tu navegador no soporta el elemento de audio.
                     </audio>
-                    <div class="audio-controls">
-                        <a href="cancion-instrumental.mp3" download="Nuestra_Cancion.mp3" class="download-btn">
-                            💾 Descargar nuestra canción
-                        </a>
-                    </div>
+                    <a class="song__download" href="cancion-instrumental.mp3" download="Nuestra_Cancion.mp3">
+                        💾 Descargar nuestra canción
+                    </a>
                 </div>
-                <p>
-                    <strong>Nuestra historia apenas comienza</strong> <span class="heart">💘</span>
-                    <br><br>
-                    <em>Te Amo con todo mi ser, mi princesa</em>
-                </p>
-            </div>
-        </div>
+            </section>
+
+        </main>
+
+        <!-- ============ CIERRE ============ -->
+        <footer class="footer">
+            <p class="footer__strong"><strong>Nuestra historia apenas comienza</strong> <span class="heart-pulse">💘</span></p>
+            <p class="footer__em">Te amo con todo mi ser, mi princesa</p>
+        </footer>
+
     </div>
 
-    <script>
-        function createFloatingHearts() {
-            const container = document.getElementById('heartsContainer');
-            const hearts = ['💖', '💕', '💗', '💘', '❤️', '💝', '💞', '💓', '💌'];
-            
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.className = 'floating-heart';
-                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-                heart.style.left = Math.random() * 100 + '%';
-                heart.style.animationDuration = (Math.random() * 8 + 15) + 's';
-                heart.style.fontSize = (Math.random() * 12 + 18) + 'px';
-                heart.style.animationDelay = Math.random() * 3 + 's';
-                container.appendChild(heart);
-                
-                setTimeout(() => {
-                    heart.remove();
-                }, 18000);
-            }, 2500);
-        }
+    <!-- Modal de recuerdos (lo construye js/modules/memoryModal.js) -->
+    <dialog class="memory-modal" id="memory-modal"></dialog>
 
-        function createFallingPetals() {
-            const container = document.getElementById('petalsContainer');
-            
-            setInterval(() => {
-                const petal = document.createElement('div');
-                petal.className = 'petal';
-                petal.style.left = Math.random() * 100 + '%';
-                petal.style.animationDuration = (Math.random() * 6 + 12) + 's';
-                petal.style.animationDelay = Math.random() * 3 + 's';
-                petal.style.width = (Math.random() * 6 + 8) + 'px';
-                petal.style.height = (Math.random() * 6 + 8) + 'px';
-                container.appendChild(petal);
-                
-                setTimeout(() => {
-                    petal.remove();
-                }, 15000);
-            }, 1200);
-        }
-
-        function createSparkles() {
-            const container = document.querySelector('.main-content');
-            setInterval(() => {
-                const sparkle = document.createElement('div');
-                sparkle.className = 'sparkle';
-                sparkle.style.left = Math.random() * 100 + '%';
-                sparkle.style.top = Math.random() * 100 + '%';
-                sparkle.style.animationDelay = Math.random() * 3 + 's';
-                sparkle.style.animationDuration = (Math.random() * 3 + 4) + 's';
-                container.appendChild(sparkle);
-                
-                setTimeout(() => {
-                    sparkle.remove();
-                }, 5000);
-            }, 2000);
-        }
-
-        function createMusicalNotes() {
-            const container = document.getElementById('heartsContainer');
-            const notes = ['♪', '♫', '♬', '♭', '♮', '♯'];
-            
-            setInterval(() => {
-                const note = document.createElement('div');
-                note.className = 'musical-notes';
-                note.textContent = notes[Math.floor(Math.random() * notes.length)];
-                note.style.left = Math.random() * 100 + '%';
-                note.style.animationDuration = (Math.random() * 6 + 10) + 's';
-                note.style.fontSize = (Math.random() * 10 + 20) + 'px';
-                container.appendChild(note);
-                
-                setTimeout(() => {
-                    note.remove();
-                }, 12000);
-            }, 4000);
-        }
-
-        // Initialize all animations when page loads
-        window.addEventListener('load', () => {
-            createFloatingHearts();
-            createFallingPetals();
-            createSparkles();
-            createMusicalNotes();
-            
-            // Add some initial sparkles
-            for (let i = 0; i < 8; i++) {
-                setTimeout(() => {
-                    const sparkle = document.createElement('div');
-                    sparkle.className = 'sparkle';
-                    sparkle.style.left = Math.random() * 100 + '%';
-                    sparkle.style.top = Math.random() * 100 + '%';
-                    sparkle.style.animationDelay = Math.random() * 2 + 's';
-                    document.querySelector('.main-content').appendChild(sparkle);
-                    
-                    setTimeout(() => sparkle.remove(), 5000);
-                }, i * 500);
-            }
-        });
-    </script>
+    <!-- Punto de entrada: solo ensambla los módulos -->
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
-

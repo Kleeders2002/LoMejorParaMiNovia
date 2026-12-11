@@ -1,0 +1,124 @@
+/* ============================================================
+   MODAL — Ventana emergente con el recuerdo de cada día
+   ============================================================ */
+
+.memory-modal {
+    margin: auto;
+    width: min(92vw, 560px);
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 28px;
+    background: linear-gradient(160deg, #4a0505, #7a0c14);
+    color: var(--clr-ink);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7), 0 0 50px rgba(255, 20, 68, 0.35);
+}
+
+.memory-modal::backdrop {
+    background: rgba(20, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.memory {
+    position: relative;
+    padding: 34px 28px 28px;
+    text-align: center;
+}
+
+.memory__close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.memory__close:hover {
+    background: rgba(255, 23, 68, 0.5);
+    transform: scale(1.1);
+}
+
+.memory__img {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.memory__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.memory__arrow {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.memory__arrow:hover {
+    background: rgba(255, 23, 68, 0.5);
+}
+
+.memory__dots {
+    display: flex;
+    gap: 7px;
+}
+
+.memory__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.memory__dot--active {
+    background: var(--clr-blush);
+    transform: scale(1.25);
+    box-shadow: 0 0 8px var(--clr-hot);
+}
+
+.memory__title {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    color: var(--clr-blush);
+    text-shadow: 0 0 15px rgba(255, 20, 68, 0.5);
+    margin-top: 16px;
+}
+
+.memory__date {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+}
+
+.memory__note {
+    font-family: var(--font-hand);
+    font-size: clamp(1.15rem, 4vw, 1.4rem);
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 14px;
+}

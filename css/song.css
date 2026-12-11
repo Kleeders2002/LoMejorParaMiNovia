@@ -1,0 +1,38 @@
+/* ============================================================
+   SONG — Reproductor de nuestra canción
+   ============================================================ */
+
+.song {
+    text-align: center;
+}
+
+.song__player audio {
+    width: 100%;
+    margin: 8px 0 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.song__download {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 23, 68, 0.9), rgba(220, 20, 60, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-decoration: none;
+    box-shadow: 0 14px 30px rgba(255, 23, 68, 0.4);
+    transition: transform 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
+}
+
+.song__download:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 18px 38px rgba(255, 23, 68, 0.55);
+}
+
+.song__download:focus-visible {
+    outline: 2px solid var(--clr-blush);
+    outline-offset: 3px;
+}

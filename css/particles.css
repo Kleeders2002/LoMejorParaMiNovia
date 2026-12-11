@@ -1,0 +1,79 @@
+/* ============================================================
+   PARTICLES — Capa fija con corazones, pétalos, notas y destellos
+   (los elementos los crea js/modules/particles.js)
+   ============================================================ */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* ---------- Corazones flotantes ---------- */
+
+.p-heart {
+    position: absolute;
+    top: 0;
+    color: rgba(255, 255, 255, 0.7);
+    filter: drop-shadow(0 0 8px rgba(255, 20, 68, 0.6));
+    animation: pFloatUp 18s linear infinite;
+}
+
+@keyframes pFloatUp {
+    0%   { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+    12%  { opacity: 0.8; }
+    85%  { opacity: 0.8; }
+    100% { transform: translateY(-12vh) translateX(150px) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- Pétalos cayendo ---------- */
+
+.p-petal {
+    position: absolute;
+    top: 0;
+    background: radial-gradient(ellipse at center, var(--clr-blush), var(--clr-rose), var(--clr-hot));
+    border-radius: 50% 0 50% 0;
+    filter: blur(0.5px);
+    animation: pFallDown 15s linear infinite;
+}
+
+@keyframes pFallDown {
+    0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(108vh) rotate(720deg); opacity: 0; }
+}
+
+/* ---------- Notas musicales ---------- */
+
+.p-note {
+    position: absolute;
+    top: 0;
+    color: rgba(255, 255, 255, 0.45);
+    animation: pNotes 12s linear infinite;
+}
+
+@keyframes pNotes {
+    0%   { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-12vh) translateX(80px) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- Destellos ---------- */
+
+.p-sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #fff, rgba(255, 105, 180, 0.8));
+    border-radius: 50%;
+    animation: pSparkle 5s ease-in-out infinite;
+}
+
+@keyframes pSparkle {
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1.5) rotate(180deg); }
+}

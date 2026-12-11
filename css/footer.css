@@ -1,0 +1,29 @@
+/* ============================================================
+   FOOTER — Cierre de la carta
+   ============================================================ */
+
+.footer {
+    text-align: center;
+    padding: 8px 16px 0;
+}
+
+.footer__strong {
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+    margin-bottom: 10px;
+}
+
+.footer__strong strong {
+    color: var(--clr-blush);
+    text-shadow: 0 0 15px var(--clr-hot);
+    font-weight: 500;
+}
+
+.footer__em {
+    font-family: var(--font-hand);
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 18px rgba(255, 20, 68, 0.45);
+}
