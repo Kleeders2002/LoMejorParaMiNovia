@@ -65,3 +65,61 @@ export function pad2(n) {
 export function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
+
+/* ---------- Aleatoriedad y pausas (para el regalo de los 500 días) ---------- */
+
+/** Flotante aleatorio en [min, max). */
+export function rand(min, max) {
+    return min + Math.random() * (max - min);
+}
+
+/** Entero aleatorio en [min, max] (incluido el extremo). */
+export function randInt(min, max) {
+    return Math.floor(rand(min, max + 1));
+}
+
+/** Un elemento al azar de la lista. */
+export function pick(list) {
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+/** Copia de la lista con sus elementos barajados (Fisher-Yates). */
+export function shuffle(list) {
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i -= 1) {
+        const j = randInt(0, i);
+        [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+}
+
+/** Espera `ms` milisegundos (para secuencias con await). */
+export function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/* ---------- localStorage tolerante (Safari privado lanza excepciones) ---------- */
+
+export function loadFlag(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+export function saveFlag(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        /* modo privado: sin persistencia, el regalo igual funciona */
+    }
+}
+
+export function clearFlag(key) {
+    try {
+        localStorage.removeItem(key);
+    } catch {
+        /* nada que borrar en modo privado */
+    }
+}

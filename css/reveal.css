@@ -1,0 +1,96 @@
+/* ============================================================
+   REVEAL — Fiesta de los 500 días antes de abrir la página
+   ============================================================ */
+
+.reveal__rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0; /* respaldo para iOS < 14.5, que no soporta inset */
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.reveal__drop {
+    position: absolute;
+    top: -8vh;
+    animation: revealFall linear infinite;
+}
+
+@keyframes revealFall {
+    to { transform: translateY(125vh) rotate(360deg); }
+}
+
+.reveal__card {
+    position: relative;
+    margin: auto;
+    width: min(600px, 100%);
+    text-align: center;
+    padding: 46px clamp(22px, 6vw, 50px) 40px;
+    border-radius: 38px;
+    background: rgba(102, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-card);
+    animation: revealIn 0.7s var(--ease-soft) both;
+}
+
+@keyframes revealIn {
+    from { opacity: 0; transform: translateY(26px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+.reveal__title {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+    line-height: 1.25;
+    background: linear-gradient(135deg, #ffffff 5%, #ffe4ea 30%, var(--clr-blush) 55%, #ff9db8 80%, #ffffff 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(80, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(255, 20, 68, 0.6));
+    margin-bottom: 12px;
+}
+
+.reveal__sub {
+    font-family: var(--font-hand);
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 26px;
+}
+
+.reveal__cta {
+    padding: 17px 40px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--clr-hot), var(--clr-fire) 60%, var(--clr-crimson));
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 12px 34px rgba(255, 20, 68, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s var(--ease-soft), box-shadow 0.2s;
+    animation: revealPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes revealPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+
+.reveal__cta:hover {
+    box-shadow: 0 16px 46px rgba(255, 20, 68, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.reveal__cta:active {
+    transform: scale(0.96);
+    animation: none;
+}

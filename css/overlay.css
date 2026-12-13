@@ -1,0 +1,46 @@
+/* ============================================================
+   OVERLAYS — Base compartida de las pantallas completas
+   (mantenimiento, test y fiesta). Su contenido usa margin:auto
+   para centrarse sin recortarse cuando es más alto que la pantalla.
+   ============================================================ */
+
+.gate,
+.quiz,
+.reveal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0; /* respaldo para iOS < 14.5, que no soporta inset */
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    padding: 28px 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: radial-gradient(130% 110% at 50% 0%, rgba(102, 0, 0, 0.45), rgba(40, 0, 0, 0.72));
+}
+
+/* La fiesta tapa la página ya revelada que queda detrás */
+.reveal {
+    background: rgba(45, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* [hidden] debe ganarle al display:flex de arriba */
+.gate[hidden],
+.quiz[hidden],
+.reveal[hidden] {
+    display: none;
+}
+
+/* Salida suave al cambiar de pantalla */
+.gate.is-leaving,
+.quiz.is-leaving,
+.reveal.is-leaving {
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity 0.7s var(--ease-soft), transform 0.7s var(--ease-soft);
+    pointer-events: none;
+}

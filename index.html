@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestros Momentos Mágicos</title>
-    <meta name="description" content="Nuestra historia de amor: días juntos, calendario de recuerdos y nuestra canción.">
+    <title>Nuestros 500 Días 💕</title>
+    <meta name="description" content="500 días juntos: un mini test, nuestros recuerdos y nuestra canción.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,20 +21,29 @@
     <link rel="stylesheet" href="css/song.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/particles.css">
+    <!-- Regalo de los 500 días: pantallas del flujo secreto -->
+    <link rel="stylesheet" href="css/overlay.css">
+    <link rel="stylesheet" href="css/gate.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/reveal.css">
 </head>
 <body>
+    <noscript><p class="noscript-note">Mi amor, activa JavaScript para ver tu regalo 💕</p></noscript>
+
     <!-- Capa de partículas (corazones, pétalos, notas, destellos) -->
     <div class="particles" id="particles" aria-hidden="true"></div>
 
+    <!-- Esta sección permanece oculta hasta terminar el test de los 500 días -->
     <div class="page">
 
         <!-- ============ HERO ============ -->
         <header class="hero glass-card">
             <h1 class="hero__title">
-                <span class="hero__highlight">Agosto</span> <span class="heart-pulse">💕</span><br>
-                Nuestro Mes
+                <span class="hero__highlight">Nuestros</span> <span class="heart-pulse">💕</span><br>
+                500 Días
             </h1>
-            <p class="hero__sub">Nuestra historia, día por día</p>
+            <p class="hero__sub">Cada día, un poco más de nosotros</p>
         </header>
 
         <main>
@@ -91,10 +100,19 @@
 
     </div>
 
+    <!-- Pantalla de mantenimiento (hasta el 17-dic-2026) → js/modules/gate.js -->
+    <div class="gate" id="gate-root" hidden></div>
+
+    <!-- Test de los 500 días (10 preguntas) → js/modules/quiz.js -->
+    <div class="quiz" id="quiz-root" hidden></div>
+
+    <!-- Fiesta de los 500 días antes de revelar la página → js/modules/reveal.js -->
+    <div class="reveal" id="reveal-root" hidden></div>
+
     <!-- Modal de recuerdos (lo construye js/modules/memoryModal.js) -->
     <dialog class="memory-modal" id="memory-modal"></dialog>
 
-    <!-- Punto de entrada: solo ensambla los módulos -->
+    <!-- Punto de entrada y director del flujo: solo ensambla los módulos -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
