@@ -76,15 +76,14 @@ export const PARTICLE_SETTINGS = {
 
 /* ============================================================
    🎁 REGALO DE LOS 500 DÍAS — 17 de diciembre de 2026
-   Línea de tiempo del día del regalo:
-     · Antes de las 11:00  → pantalla de mantenimiento (osito).
-     · 11:00 → 12:00       → cuenta regresiva hasta mediodía.
-     · 12:00 en punto      → la página se abre sola.
+   ACTIVADO: la página abre de inmediato (UNLOCK_DATE ya pasó).
+   Si algún día quieres la versión con espera:
+     · hour: 12 en UNLOCK_DATE → abre a mediodía.
+     · COUNTDOWN_FROM hour: 11 → de 11:00 a 12:00, cuenta regresiva.
    Dentro de la página hay una sección con el test: al completarlo
    ella gana un deseo, que él se compromete a cumplir.
-   Para probar sin esperar: ?preview (marca el test como hecho en
-   ese navegador) y ?reset lo borra. ?at=2026-12-17T11:30 simula
-   esa hora exacta (solo para ensayar).
+   Para probar: ?preview (marca el test como hecho en ese navegador)
+   y ?reset lo borra. ?at=2026-12-16T23:00 ensaya el modo osito.
    ============================================================ */
 
 /** Prefijo de las claves de progreso del test en localStorage. */
@@ -93,9 +92,12 @@ export const STORAGE_PREFIX = 'lomejor500';
 /** Correo donde llegará el deseo que ella escriba y envíe. */
 export const WISH_EMAIL = 'kleesteban27@gmail.com';
 
-/** Hora de apertura: 12:00 (mediodía) del 17-dic-2026, hora local de ELLA. */
+/** Hora de apertura del regalo, hora local de ELLA.
+ *  ACTIVA YA: 00:00 del 17-dic-2026 (ya pasó) → la página abre al instante.
+ *  Para volver al plan con cuenta regresiva, restaura hour: 12 (mediodía)
+ *  y COUNTDOWN_FROM hour: 11 — de 11:00 a 12:00 se verá la cuenta regresiva. */
 export const GATE = {
-    UNLOCK_DATE: { year: 2026, month: 12, day: 17, hour: 12, minute: 0 },
+    UNLOCK_DATE: { year: 2026, month: 12, day: 17, hour: 0, minute: 0 },
 
     /** La cuenta regresiva aparece a partir de las 11:00 del mismo día. */
     COUNTDOWN_FROM: { hour: 11, minute: 0 },

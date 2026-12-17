@@ -1,11 +1,10 @@
 /* ============================================================
    MAIN — Punto de entrada y director de orquesta del regalo.
-   Línea de tiempo del 17-dic-2026:
-     · Antes de las 11:00 → mantenimiento (gate.js).
-     · 11:00 → 12:00      → cuenta regresiva (gate.js).
-     · 12:00 en punto     → la página se abre sola, con todo
-       dentro: contador, calendario, carta, canción y la sección
-       del test que concede un deseo.
+   El regalo está ACTIVADO (UNLOCK_DATE ya pasó): la página abre
+   de inmediato, con todo dentro — contador, calendario, carta,
+   canción y la sección del test que concede un deseo.
+   El modo espera (mantenimiento → cuenta regresiva → apertura)
+   sigue disponible en gate.js por si se restaura en config.
    La canción arranca cuando ella entra a la página (si el
    navegador exige un toque, espera su primer toque).
    Una vez completado el test, ese dispositivo va directo a la
@@ -13,7 +12,7 @@
    ⚠️ ?preview → modo ensayo para TI, osito: la página y el test
       ya, sin esperar (marca el test como hecho al completarlo).
    ⚠️ ?reset   → borra esa memoria y repite todo desde cero.
-   ⚠️ ?at=2026-12-17T11:30 → ensaya la cuenta regresiva a esa hora.
+   ⚠️ ?at=2026-12-16T23:00 → ensaya el modo espera a esa hora.
    ⚠️ NUNCA abras ?preview en el navegador de ELLA: marcaría el
       regalo como visto y se saltaría la sorpresa.
    ============================================================ */
