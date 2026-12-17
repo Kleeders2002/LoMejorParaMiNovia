@@ -26,6 +26,7 @@ import {
     GATE,
     QUIZ,
     STORAGE_PREFIX,
+    WISH_EMAIL,
 } from './config.js';
 import { formatLongDate, loadFlag, saveFlag, clearFlag } from './utils.js';
 import { initParticles } from './modules/particles.js';
@@ -34,7 +35,7 @@ import { createCalendar } from './modules/calendar.js';
 import { createMemoryModal } from './modules/memoryModal.js';
 import { createGate, buildLocalDate } from './modules/gate.js';
 import { createQuiz } from './modules/quiz.js';
-import { createWishCelebration } from './modules/reveal.js';
+import { createWishCelebration, sendWishByEmail } from './modules/reveal.js';
 
 const $ = (selector) => document.querySelector(selector);
 const body = document.body;
@@ -42,6 +43,8 @@ const body = document.body;
 const KEY_DONE = `${STORAGE_PREFIX}.done`;
 const KEY_SCORE = `${STORAGE_PREFIX}.score`;
 const KEY_PROGRESS = `${STORAGE_PREFIX}.progress`;
+const KEY_WISH = `${STORAGE_PREFIX}.wish`;
+const KEY_WISHSENT = `${STORAGE_PREFIX}.wishsent`;
 
 /* ---------- Hora actual (real, o simulada con ?at= para ensayar) ---------- */
 
@@ -138,14 +141,38 @@ function renderQuizSlot() {
 
     if (done) {
         const score = Number(loadFlag(KEY_SCORE) ?? '0');
+        const sent = loadFlag(KEY_WISHSENT) === '1';
         slot.innerHTML = `
             <div class="slot__state">
                 <span class="slot__badge slot__badge--done">${QUIZ.SLOT_DONE_BADGE}</span>
                 <h3 class="slot__title">${QUIZ.SLOT_DONE_TITLE}</h3>
                 <p class="slot__text">${QUIZ.SLOT_DONE_TEXT}</p>
                 <p class="slot__score">${QUIZ.SLOT_DONE_SCORE.replace('{score}', String(score))}</p>
+                ${sent
+                    ? `<p class="slot__wish-ok">${QUIZ.WISH_SENT_TEXT}</p>`
+                    : `<div class="slot__wish">
+                        <p class="slot__text">${QUIZ.WISH_LATER_TEXT}</p>
+                        <textarea class="wish__input" rows="3" placeholder="${QUIZ.WISH_PLACEHOLDER}"></textarea>
+                        <p class="wish__hint" hidden>${QUIZ.WISH_EMPTY_HINT}</p>
+                        <button type="button" class="wish__send">${QUIZ.WISH_SEND}</button>
+                    </div>`}
             </div>
         `;
+
+        if (!sent) {
+            const input = slot.querySelector('.wish__input');
+            const hint = slot.querySelector('.wish__hint');
+            slot.querySelector('.wish__send').addEventListener('click', () => {
+                const text = (input.value || '').trim();
+                if (!text) {
+                    hint.hidden = false;
+                    input.focus();
+                    return;
+                }
+                sendWishByEmail({ config: QUIZ, email: WISH_EMAIL, text, score, storagePrefix: STORAGE_PREFIX });
+                renderQuizSlot();
+            });
+        }
         return;
     }
 
@@ -180,7 +207,14 @@ function startQuiz({ persist }) {
                 quizRoot.classList.remove('is-leaving');
             }, 700);
             renderQuizSlot();
-            createWishCelebration({ root: $('#reveal-root'), config: QUIZ }).show();
+            createWishCelebration({
+                root: $('#reveal-root'),
+                config: QUIZ,
+                email: WISH_EMAIL,
+                storagePrefix: STORAGE_PREFIX,
+                score,
+                onSent: () => renderQuizSlot(),
+            }).show();
         },
     }).begin();
 }

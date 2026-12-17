@@ -31,13 +31,13 @@ export const SPECIAL_DAYS = [
     // Los dos días inolvidables de la carta
     {
         date: '2025-08-04',
-        title: 'El día que te canté',
-        note: 'Cantarte esa canción definitivamente ha sido una de las mejores experiencias que he vivido en mi vida.',
+        title: 'El inicio de nuestra historia',
+        note: 'Hay cosas que se deben vivir con la persona indicada, y estas definitivamente son unas de esas…',
     },
     {
         date: '2025-08-14',
-        title: 'Nuestro jueves mágico',
-        note: 'Hay cosas que se deben vivir con la persona indicada, y estas definitivamente son unas de esas…',
+        title: 'El día que te canté y nuestras almas se conectaron',
+        note: 'Cantarte esa canción definitivamente ha sido una de las mejores experiencias que he vivido en mi vida.',
     },
 
     // Recuerdos de la historia original
@@ -53,18 +53,15 @@ export const SPECIAL_DAYS = [
     { date: '2026-02-17', images: ['recuerdos/2026-02-17-1.jpg'], thumb: 'thumbs/2026-02-17-1.jpg' },
     { date: '2026-03-04', images: ['recuerdos/2026-03-04-1.jpg'], thumb: 'thumbs/2026-03-04-1.jpg' },
     { date: '2026-03-18', images: ['recuerdos/2026-03-18-1.jpg'], thumb: 'thumbs/2026-03-18-1.jpg' },
-    { date: '2026-04-05', images: ['recuerdos/2026-04-05-1.jpg', 'recuerdos/2026-04-05-2.jpg'], thumb: 'thumbs/2026-04-05-1.jpg' },
-    { date: '2026-04-23', images: ['recuerdos/2026-04-23-1.jpg'], thumb: 'thumbs/2026-04-23-1.jpg' },
+    { date: '2026-04-05', images: ['recuerdos/2026-04-05-1.jpg', 'recuerdos/2026-04-05-2.jpg', 'recuerdos/2026-04-05-3.jpg'], thumb: 'thumbs/2026-04-05-1.jpg' },
     { date: '2026-05-04', images: ['recuerdos/2026-05-04-1.jpg'], thumb: 'thumbs/2026-05-04-1.jpg' },
-    { date: '2026-05-17', images: ['recuerdos/2026-05-17-1.jpg', 'recuerdos/2026-05-17-2.jpg', 'recuerdos/2026-05-17-3.jpg', 'recuerdos/2026-05-17-4.jpg'], thumb: 'thumbs/2026-05-17-1.jpg' },
-    { date: '2026-05-18', images: ['recuerdos/2026-05-18-1.jpg', 'recuerdos/2026-05-18-2.jpg'], thumb: 'thumbs/2026-05-18-1.jpg' },
+    { date: '2026-05-17', images: ['recuerdos/2026-05-17-1.jpg', 'recuerdos/2026-05-17-2.jpg', 'recuerdos/2026-05-17-3.jpg', 'recuerdos/2026-05-17-4.jpg', 'recuerdos/2026-05-17-5.jpg', 'recuerdos/2026-05-17-6.jpg'], thumb: 'thumbs/2026-05-17-1.jpg' },
     { date: '2026-05-31', images: ['recuerdos/2026-05-31-1.jpg'], thumb: 'thumbs/2026-05-31-1.jpg' },
     { date: '2026-06-14', images: ['recuerdos/2026-06-14-1.jpg'], thumb: 'thumbs/2026-06-14-1.jpg' },
     { date: '2026-08-04', images: ['recuerdos/2026-08-04-1.jpg', 'recuerdos/2026-08-04-2.jpg'], thumb: 'thumbs/2026-08-04-1.jpg' },
     { date: '2026-08-26', images: ['recuerdos/2026-08-26-1.jpg'], thumb: 'thumbs/2026-08-26-1.jpg' },
     { date: '2026-09-09', images: ['recuerdos/2026-09-09-1.jpg'], thumb: 'thumbs/2026-09-09-1.jpg' },
-    { date: '2026-09-17', images: ['recuerdos/2026-09-17-1.jpg'], thumb: 'thumbs/2026-09-17-1.jpg' },
-    { date: '2026-09-18', images: ['recuerdos/2026-09-18-1.jpg'], thumb: 'thumbs/2026-09-18-1.jpg' },
+    { date: '2026-09-17', images: ['recuerdos/2026-09-17-1.jpg', 'recuerdos/2026-09-17-2.jpg'], thumb: 'thumbs/2026-09-17-1.jpg' },
     { date: '2026-10-16', images: ['recuerdos/2026-10-16-1.jpg'], thumb: 'thumbs/2026-10-16-1.jpg' },
     { date: '2026-10-22', images: ['recuerdos/2026-10-22-1.jpg'], thumb: 'thumbs/2026-10-22-1.jpg' },
 ];
@@ -92,6 +89,9 @@ export const PARTICLE_SETTINGS = {
 
 /** Prefijo de las claves de progreso del test en localStorage. */
 export const STORAGE_PREFIX = 'lomejor500';
+
+/** Correo donde llegará el deseo que ella escriba y envíe. */
+export const WISH_EMAIL = 'kleesteban27@gmail.com';
 
 /** Hora de apertura: 12:00 (mediodía) del 17-dic-2026, hora local de ELLA. */
 export const GATE = {
@@ -251,8 +251,17 @@ export const QUIZ = {
     ],
     FINAL_BUTTON: 'Ver mi deseo',
 
-    /* Celebración del deseo (al terminar el test) */
+    /* Celebración del deseo (al terminar el test): escribe y envía por correo */
     WISH_TITLE: 'Tu deseo está concedido',
     WISH_TEXT: 'Pide lo que quieras: un día, un viaje, una cena, un capricho cualquiera. Yo te lo cumplo. Esa es la promesa de estos 500 días.',
+    WISH_PROMPT: 'Escribe tu deseo',
+    WISH_PLACEHOLDER: 'Pide lo que quieras… yo me encargo de que se cumpla',
+    WISH_SEND: 'Enviar mi deseo',
+    WISH_EMPTY_HINT: 'Escribe tu deseo primero, mi amor',
+    WISH_SENT_TITLE: '¡Deseo enviado!',
+    WISH_SENT_TEXT: 'Tu deseo ya está en mi correo. Lo leeré muy pronto, mi amor.',
+    WISH_LATER_TEXT: '¿Ya sabes qué pedir? Escribe tu deseo y envíamelo cuando quieras.',
     WISH_BUTTON: 'Volver a nuestra página',
+    WISH_MAIL_SUBJECT: 'Mi deseo de los 500 días',
+    WISH_MAIL_FOOTER: '— Enviado con amor desde nuestra página.',
 };
