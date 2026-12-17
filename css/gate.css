@@ -183,3 +183,83 @@
     color: rgba(255, 255, 255, 0.75);
     margin-top: 22px;
 }
+
+/* ---------- Cuenta regresiva (11:00 → 12:00 del día del regalo) ---------- */
+
+.gate__card--count {
+    width: min(620px, 100%);
+    padding: 52px clamp(22px, 6vw, 56px) 44px;
+}
+
+.gate__badge--gold {
+    border-color: rgba(255, 209, 102, 0.45);
+    background: rgba(255, 209, 102, 0.14);
+    color: var(--clr-gold);
+    box-shadow: 0 0 18px rgba(255, 209, 102, 0.25);
+}
+
+.gate__badge--gold::before {
+    background: var(--clr-hot);
+    box-shadow: 0 0 10px var(--clr-hot);
+}
+
+.gate__count {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(10px, 3vw, 22px);
+    margin: 30px 0 4px;
+}
+
+.gate__count-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: clamp(62px, 17vw, 96px);
+    padding: clamp(12px, 3vw, 18px) 8px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 0, 0, 0.45);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gate__count-num {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 8vw, 3.1rem);
+    font-weight: 200;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 22px rgba(255, 209, 102, 0.55);
+}
+
+.gate__count-unit {
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 182, 193, 0.85);
+}
+
+.gate__count-sep {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-weight: 200;
+    color: rgba(255, 209, 102, 0.8);
+    line-height: 1;
+    padding-top: clamp(14px, 4vw, 24px);
+    animation: gatePulse 1s steps(1, end) infinite;
+}
+
+@keyframes gatePulse {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.25; }
+}
+
+.gate__count-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 6px;
+}

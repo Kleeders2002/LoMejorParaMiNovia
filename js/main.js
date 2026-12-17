@@ -1,18 +1,19 @@
 /* ============================================================
    MAIN — Punto de entrada y director de orquesta del regalo.
-   Controla el flujo completo de los 500 días:
-     1. MANTENIMIENTO (hasta el 17-dic-2026) → js/modules/gate.js
-     2. TEST DE 10 PREGUNTAS (5 + 5 juegos)  → js/modules/quiz.js
-     3. FIESTA DE LOS 500 DÍAS               → js/modules/reveal.js
-     4. LA PÁGINA (contador, calendario, canción) — como siempre.
-   La página permanece oculta (css/layout.css) hasta el paso 4.
-   Una vez completado el test en un navegador, ese dispositivo va
-   directo a la página para siempre (localStorage).
-   Si algo falla tras la fecha del regalo, se revela la página de
-   todos modos: el regalo nunca puede quedarse en negro.
-   ⚠️ ?preview → modo ensayo para TI, osito: el test ya, sin esperar
-      al 17 (también guarda que lo completaste en ese navegador).
+   Línea de tiempo del 17-dic-2026:
+     · Antes de las 11:00 → mantenimiento (gate.js).
+     · 11:00 → 12:00      → cuenta regresiva (gate.js).
+     · 12:00 en punto     → la página se abre sola, con todo
+       dentro: contador, calendario, carta, canción y la sección
+       del test que concede un deseo.
+   La canción arranca cuando ella entra a la página (si el
+   navegador exige un toque, espera su primer toque).
+   Una vez completado el test, ese dispositivo va directo a la
+   página para siempre (localStorage).
+   ⚠️ ?preview → modo ensayo para TI, osito: la página y el test
+      ya, sin esperar (marca el test como hecho al completarlo).
    ⚠️ ?reset   → borra esa memoria y repite todo desde cero.
+   ⚠️ ?at=2026-12-17T11:30 → ensaya la cuenta regresiva a esa hora.
    ⚠️ NUNCA abras ?preview en el navegador de ELLA: marcaría el
       regalo como visto y se saltaría la sorpresa.
    ============================================================ */
@@ -31,9 +32,9 @@ import { initParticles } from './modules/particles.js';
 import { initCounter } from './modules/counter.js';
 import { createCalendar } from './modules/calendar.js';
 import { createMemoryModal } from './modules/memoryModal.js';
-import { createGate } from './modules/gate.js';
+import { createGate, buildLocalDate } from './modules/gate.js';
 import { createQuiz } from './modules/quiz.js';
-import { createReveal } from './modules/reveal.js';
+import { createWishCelebration } from './modules/reveal.js';
 
 const $ = (selector) => document.querySelector(selector);
 const body = document.body;
@@ -42,20 +43,30 @@ const KEY_DONE = `${STORAGE_PREFIX}.done`;
 const KEY_SCORE = `${STORAGE_PREFIX}.score`;
 const KEY_PROGRESS = `${STORAGE_PREFIX}.progress`;
 
-/* ---------- ¿Ya llegó el 17 de diciembre a las 00:00 (hora local)? ---------- */
+/* ---------- Hora actual (real, o simulada con ?at= para ensayar) ---------- */
 
-function isUnlockedNow() {
-    const { year, month, day } = GATE.UNLOCK_DATE;
-    return Date.now() >= new Date(year, month - 1, day).getTime();
+function makeClock(atParam) {
+    if (!atParam) return () => new Date();
+
+    // ?at=2026-12-17T11:30 — reloj que avanza 1 s por segundo desde esa hora
+    const [datePart, timePart = '00:00:00'] = atParam.split('T');
+    const [y, mo, d] = datePart.split('-').map(Number);
+    const [h, mi = 0, s = 0] = timePart.split(':').map(Number);
+    const start = new Date(y, mo - 1, d, h, mi, s).getTime();
+    let ticks = 0;
+    setInterval(() => { ticks += 1; }, 1000);
+    return () => new Date(start + ticks * 1000);
 }
 
-/* ---------- Paso 4: la página de siempre, viva ---------- */
+/* ---------- La página de siempre, viva ---------- */
 
 let pageStarted = false;
 
 function startPage() {
     if (pageStarted) return;
     pageStarted = true;
+
+    body.dataset.app = 'revealed';
 
     // 1. Partículas de fondo
     initParticles(document.getElementById('particles'));
@@ -81,29 +92,75 @@ function startPage() {
         specialDays: SPECIAL_DAYS,
         onDaySelect: modal.open,
     });
+
+    // 5. Sección del test que concede el deseo
+    renderQuizSlot();
+
+    // 6. Nuestra canción, al entrar a la página
+    ensureSongStarted();
 }
 
-/* ---------- Nuestra canción: fade-in al abrir el regalo ---------- */
+/* ---------- Nuestra canción: fade-in al entrar (con respaldo táctil) ---------- */
 
-function playOurSong() {
+let songStarted = false;
+
+function ensureSongStarted() {
+    if (songStarted) return;
     const audio = document.querySelector('.song__player audio');
     if (!audio) return;
+    songStarted = true;
+
     audio.volume = 0;
-    audio.play().then(() => {
-        const fade = setInterval(() => {
+    const fade = () => {
+        const timer = setInterval(() => {
             audio.volume = Math.min(0.45, audio.volume + 0.03);
-            if (audio.volume >= 0.45) clearInterval(fade);
+            if (audio.volume >= 0.45) clearInterval(timer);
         }, 120);
-    }).catch(() => {
-        /* el navegador no quiso: siempre puede darle play en la sección de la canción */
-        audio.volume = 1;
+    };
+
+    audio.play().then(fade).catch(() => {
+        // El navegador pide un toque primero: su primer toque enciende la canción
+        const kick = () => {
+            document.removeEventListener('pointerdown', kick, true);
+            document.removeEventListener('keydown', kick, true);
+            audio.play().then(fade).catch(() => { audio.volume = 1; });
+        };
+        document.addEventListener('pointerdown', kick, true);
+        document.addEventListener('keydown', kick, true);
     });
 }
 
-/* ---------- Pasos del flujo ---------- */
+/* ---------- Sección del test: promesa del deseo ---------- */
+
+function renderQuizSlot() {
+    const slot = $('#quiz-slot-root');
+    const done = loadFlag(KEY_DONE) === '1';
+
+    if (done) {
+        const score = Number(loadFlag(KEY_SCORE) ?? '0');
+        slot.innerHTML = `
+            <div class="slot__state">
+                <span class="slot__badge slot__badge--done">${QUIZ.SLOT_DONE_BADGE}</span>
+                <h3 class="slot__title">${QUIZ.SLOT_DONE_TITLE}</h3>
+                <p class="slot__text">${QUIZ.SLOT_DONE_TEXT}</p>
+                <p class="slot__score">${QUIZ.SLOT_DONE_SCORE.replace('{score}', String(score))}</p>
+            </div>
+        `;
+        return;
+    }
+
+    slot.innerHTML = `
+        <div class="slot__state">
+            <span class="slot__badge">${QUIZ.SLOT_BADGE}</span>
+            <h3 class="slot__title">${QUIZ.SLOT_TITLE}</h3>
+            <p class="slot__text">${QUIZ.SLOT_TEXT}</p>
+            <button type="button" class="slot__cta">${QUIZ.SLOT_CTA}</button>
+        </div>
+    `;
+    slot.querySelector('.slot__cta').addEventListener('click', () => startQuiz({ persist: true }));
+}
 
 function startQuiz({ persist }) {
-    body.dataset.app = 'quiz';
     createQuiz({
         root: $('#quiz-root'),
         config: QUIZ,
@@ -114,7 +171,7 @@ function startQuiz({ persist }) {
                 saveFlag(KEY_DONE, '1');
                 saveFlag(KEY_SCORE, String(score));
             }
-            // El overlay del quiz debe retirarse: si no, se queda encima
+            // El overlay del test debe retirarse: si no, se queda encima
             // de la página capturando todos los toques.
             const quizRoot = $('#quiz-root');
             quizRoot.classList.add('is-leaving');
@@ -122,49 +179,48 @@ function startQuiz({ persist }) {
                 quizRoot.hidden = true;
                 quizRoot.classList.remove('is-leaving');
             }, 700);
-            revealPage({ celebrate: true });
+            renderQuizSlot();
+            createWishCelebration({ root: $('#reveal-root'), config: QUIZ }).show();
         },
     }).begin();
-}
-
-function revealPage({ celebrate }) {
-    body.dataset.app = 'revealed';
-    startPage();
-    if (!celebrate) return;
-    createReveal({ root: $('#reveal-root'), config: QUIZ, onFinish: playOurSong }).show();
 }
 
 /* ---------- Arranque ---------- */
 
 function boot() {
     const params = new URLSearchParams(location.search);
+    const getNow = makeClock(params.get('at'));
 
     // ?reset: borra la memoria del test y lo repite desde cero
     if (params.has('reset')) {
         [KEY_DONE, KEY_SCORE, KEY_PROGRESS].forEach(clearFlag);
     }
 
-    // ?preview: modo ensayo — el test ya, sin esperar al 17
+    // ?preview: modo ensayo — la página y el test ya, sin esperar
     if (params.has('preview')) {
-        if (loadFlag(KEY_DONE) === '1') revealPage({ celebrate: false });
-        else startQuiz({ persist: true });
+        startPage();
         return;
     }
 
     // Ya completó el test en este dispositivo: directo a su página, sin repetir
     if (loadFlag(KEY_DONE) === '1') {
-        revealPage({ celebrate: false });
+        startPage();
         return;
     }
 
-    // Antes del día 500: pantalla de mantenimiento
-    if (!isUnlockedNow()) {
+    // Aún no es mediodía del día del regalo: cortina (mantenimiento o cuenta regresiva)
+    if (getNow().getTime() < buildLocalDate(GATE.UNLOCK_DATE).getTime()) {
         body.dataset.app = 'gate';
         try {
-            createGate({ root: $('#gate-root'), config: GATE, onUnlock: () => startQuiz({ persist: true }) });
+            createGate({
+                root: $('#gate-root'),
+                config: GATE,
+                onUnlock: () => startPage(),
+                getNow,
+            });
         } catch (err) {
             console.error(err);
-            // Respaldo sin adornos: texto simple + recarga al llegar la fecha
+            // Respaldo sin adornos: texto simple + recarga al llegar la hora
             const gateRoot = $('#gate-root');
             gateRoot.innerHTML = `
                 <div class="gate__card glass-card">
@@ -172,20 +228,22 @@ function boot() {
                     <p class="gate__sub">${GATE.SUBTITLE}</p>
                 </div>`;
             gateRoot.hidden = false;
-            setInterval(() => { if (isUnlockedNow()) location.reload(); }, 30000);
+            setInterval(() => {
+                if (getNow().getTime() >= buildLocalDate(GATE.UNLOCK_DATE).getTime()) location.reload();
+            }, 30000);
         }
         return;
     }
 
-    // El día 500 (o después): ¡test!
-    startQuiz({ persist: true });
+    // Mediodía del día 500 (o después): ¡página abierta!
+    startPage();
 }
 
 try {
     boot();
 } catch (err) {
     console.error(err);
-    // Solo revelamos la página si ya es el día del regalo:
-    // antes de esa fecha, el misterio se queda a salvo.
-    if (isUnlockedNow()) revealPage({ celebrate: false });
+    // Solo revelamos la página si ya llegó la hora del regalo:
+    // antes de esa hora, el misterio se queda a salvo.
+    if (Date.now() >= buildLocalDate(GATE.UNLOCK_DATE).getTime()) startPage();
 }

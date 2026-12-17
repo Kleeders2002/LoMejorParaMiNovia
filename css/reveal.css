@@ -1,8 +1,10 @@
 /* ============================================================
-   REVEAL — Fiesta de los 500 días antes de abrir la página
+   WISH — Celebración al completar el test: deseo concedido.
+   Destellos dorados sobre fondo suave + tarjeta con la promesa.
+   (La capa .reveal es la base compartida de overlay.css)
    ============================================================ */
 
-.reveal__rain {
+.wish__field {
     position: absolute;
     top: 0;
     left: 0;
@@ -13,17 +15,24 @@
     pointer-events: none;
 }
 
-.reveal__drop {
+/* Destello dorado: un punto que late donde el JS lo siembra */
+.wish__spark {
     position: absolute;
-    top: -8vh;
-    animation: revealFall linear infinite;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF6D9 0%, var(--clr-gold) 55%, rgba(255, 209, 102, 0) 80%);
+    box-shadow: 0 0 10px rgba(255, 209, 102, 0.9);
+    animation: wishTwinkle linear infinite;
 }
 
-@keyframes revealFall {
-    to { transform: translateY(125vh) rotate(360deg); }
+@keyframes wishTwinkle {
+    0%, 100% { opacity: 0; transform: scale(0.4); }
+    45%      { opacity: 1; transform: scale(1.6); }
+    60%      { opacity: 0.5; transform: scale(1); }
 }
 
-.reveal__card {
+.wish__card {
     position: relative;
     margin: auto;
     width: min(600px, 100%);
@@ -31,66 +40,81 @@
     padding: 46px clamp(22px, 6vw, 50px) 40px;
     border-radius: 38px;
     background: rgba(102, 0, 0, 0.5);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 209, 102, 0.28);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow: var(--shadow-card);
-    animation: revealIn 0.7s var(--ease-soft) both;
+    animation: wishIn 0.7s var(--ease-soft) both;
 }
 
-@keyframes revealIn {
+@keyframes wishIn {
     from { opacity: 0; transform: translateY(26px) scale(0.96); }
     to   { opacity: 1; transform: none; }
 }
 
-.reveal__title {
+/* Ornamento fino: línea dorada con nudo central */
+.wish__ornament {
+    display: block;
+    width: 150px;
+    height: 1px;
+    margin: 0 auto 22px;
+    background: linear-gradient(90deg, rgba(255, 209, 102, 0), rgba(255, 209, 102, 0.8), rgba(255, 209, 102, 0));
+    position: relative;
+}
+
+.wish__ornament::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--clr-gold);
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.9);
+}
+
+.wish__title {
     font-family: var(--font-script);
     font-weight: 400;
-    font-size: clamp(2.4rem, 8vw, 3.4rem);
+    font-size: clamp(2.2rem, 7vw, 3.1rem);
     line-height: 1.25;
-    background: linear-gradient(135deg, #ffffff 5%, #ffe4ea 30%, var(--clr-blush) 55%, #ff9db8 80%, #ffffff 95%);
+    background: linear-gradient(135deg, #ffffff 5%, #fff3d6 30%, var(--clr-gold) 55%, #ffe9b8 80%, #ffffff 95%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    filter: drop-shadow(0 2px 8px rgba(80, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(255, 20, 68, 0.6));
-    margin-bottom: 12px;
+    filter: drop-shadow(0 2px 8px rgba(80, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(255, 209, 102, 0.5));
+    margin-bottom: 14px;
 }
 
-.reveal__sub {
-    font-family: var(--font-hand);
-    font-size: clamp(1.25rem, 4vw, 1.5rem);
-    font-style: italic;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.95);
-    margin-bottom: 26px;
+.wish__text {
+    font-size: clamp(1rem, 3.2vw, 1.12rem);
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 28px;
 }
 
-.reveal__cta {
-    padding: 17px 40px;
+.wish__cta {
+    padding: 15px 36px;
     border-radius: 999px;
     border: none;
-    background: linear-gradient(135deg, var(--clr-hot), var(--clr-fire) 60%, var(--clr-crimson));
-    color: #fff;
+    background: linear-gradient(135deg, var(--clr-gold), #F0A93C 70%, #D98E1F);
+    color: #3A1B00;
     font-family: var(--font-body);
-    font-size: 1.15rem;
-    font-weight: 500;
+    font-size: 1.05rem;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 12px 34px rgba(255, 20, 68, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 34px rgba(255, 209, 102, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
     transition: transform 0.2s var(--ease-soft), box-shadow 0.2s;
-    animation: revealPulse 1.8s ease-in-out infinite;
 }
 
-@keyframes revealPulse {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.05); }
+.wish__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 46px rgba(255, 209, 102, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.4);
 }
 
-.reveal__cta:hover {
-    box-shadow: 0 16px 46px rgba(255, 20, 68, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.35);
-}
-
-.reveal__cta:active {
+.wish__cta:active {
     transform: scale(0.96);
-    animation: none;
 }

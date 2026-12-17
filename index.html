@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestros 500 Días 💕</title>
-    <meta name="description" content="500 días juntos: un mini test, nuestros recuerdos y nuestra canción.">
+    <title>Nuestros 500 Días</title>
+    <meta name="description" content="Una página hecha a mano con nuestra historia, nuestros recuerdos y nuestra canción.">
+    <meta name="theme-color" content="#8B0000">
+
+    <meta property="og:title" content="Con amor, para ti">
+    <meta property="og:description" content="Una página hecha a mano con nuestra historia, nuestros recuerdos y nuestra canción.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_VE">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF1744' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +23,14 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/counter.css">
-    <link rel="stylesheet" href="css/letter.css">
     <link rel="stylesheet" href="css/calendar.css">
-    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/letter.css">
     <link rel="stylesheet" href="css/song.css">
+    <link rel="stylesheet" href="css/quiz-slot.css">
+    <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/particles.css">
-    <!-- Regalo de los 500 días: pantallas del flujo secreto -->
+    <!-- Regalo de los 500 días: cortina, test y celebración del deseo -->
     <link rel="stylesheet" href="css/overlay.css">
     <link rel="stylesheet" href="css/gate.css">
     <link rel="stylesheet" href="css/quiz.css">
@@ -29,20 +38,21 @@
     <link rel="stylesheet" href="css/reveal.css">
 </head>
 <body>
-    <noscript><p class="noscript-note">Mi amor, activa JavaScript para ver tu regalo 💕</p></noscript>
+    <noscript><p class="noscript-note">Mi amor, activa JavaScript para ver tu regalo</p></noscript>
 
-    <!-- Capa de partículas (corazones, pétalos, notas, destellos) -->
+    <!-- Capa de partículas (polvo dorado, pétalos, notas, destellos) -->
     <div class="particles" id="particles" aria-hidden="true"></div>
 
-    <!-- Esta sección permanece oculta hasta terminar el test de los 500 días -->
+    <!-- Esta sección permanece oculta hasta el mediodía del 17-dic-2026 -->
     <div class="page">
 
         <!-- ============ HERO ============ -->
         <header class="hero glass-card">
             <h1 class="hero__title">
-                <span class="hero__highlight">Nuestros</span> <span class="heart-pulse">💕</span><br>
+                <span class="hero__highlight">Nuestros</span><br>
                 500 Días
             </h1>
+            <span class="hero__rule" aria-hidden="true"></span>
             <p class="hero__sub">Cada día, un poco más de nosotros</p>
         </header>
 
@@ -52,9 +62,17 @@
             <section class="counter glass-card" aria-label="Días que llevamos juntos">
                 <p class="counter__label">Llevamos juntos</p>
                 <p class="counter__days" id="counter-days">0</p>
-                <p class="counter__caption">días <span class="heart-pulse">❤️</span></p>
+                <p class="counter__caption">días</p>
                 <p class="counter__clock" id="counter-clock">00 h 00 m 00 s</p>
                 <p class="counter__since" id="counter-since"></p>
+            </section>
+
+            <!-- ============ CALENDARIO DE RECUERDOS ============ -->
+            <section class="calendar glass-card" aria-label="Calendario de recuerdos">
+                <h2 class="section-title">Nuestro calendario <span class="calendar__title-accent">de recuerdos</span></h2>
+                <p class="calendar__hint">Toca los días marcados con <span class="calendar__hint-heart" aria-hidden="true">♥</span> para revivir cada momento</p>
+                <div id="calendar-root"></div>
+                <noscript><p class="calendar__noscript">Activa JavaScript para ver el calendario.</p></noscript>
             </section>
 
             <!-- ============ CARTA ============ -->
@@ -68,14 +86,6 @@
                 </div>
             </section>
 
-            <!-- ============ CALENDARIO DE RECUERDOS ============ -->
-            <section class="calendar glass-card" aria-label="Calendario de recuerdos">
-                <h2 class="section-title">Nuestro calendario <span class="calendar__title-accent">de recuerdos</span></h2>
-                <p class="calendar__hint">Toca los días marcados con <span class="calendar__hint-heart" aria-hidden="true">♥</span> para revivir cada momento</p>
-                <div id="calendar-root"></div>
-                <noscript><p class="calendar__noscript">Activa JavaScript para ver el calendario.</p></noscript>
-            </section>
-
             <!-- ============ NUESTRA CANCIÓN ============ -->
             <section class="song glass-card" aria-label="Nuestra canción">
                 <h2 class="section-title">Nuestra canción está lista...</h2>
@@ -85,28 +95,33 @@
                         Tu navegador no soporta el elemento de audio.
                     </audio>
                     <a class="song__download" href="cancion-instrumental.mp3" download="Nuestra_Cancion.mp3">
-                        💾 Descargar nuestra canción
+                        Descargar nuestra canción
                     </a>
                 </div>
+            </section>
+
+            <!-- ============ EL DESEO: TEST DE LOS 500 DÍAS ============ -->
+            <section class="quiz-slot glass-card" aria-label="Completa el test y gana un deseo">
+                <div id="quiz-slot-root"></div>
             </section>
 
         </main>
 
         <!-- ============ CIERRE ============ -->
         <footer class="footer">
-            <p class="footer__strong"><strong>Nuestra historia apenas comienza</strong> <span class="heart-pulse">💘</span></p>
+            <p class="footer__strong"><strong>Nuestra historia apenas comienza</strong></p>
             <p class="footer__em">Te amo con todo mi ser, mi princesa</p>
         </footer>
 
     </div>
 
-    <!-- Pantalla de mantenimiento (hasta el 17-dic-2026) → js/modules/gate.js -->
+    <!-- Cortina del regalo: mantenimiento → cuenta regresiva → apertura (js/modules/gate.js) -->
     <div class="gate" id="gate-root" hidden></div>
 
-    <!-- Test de los 500 días (10 preguntas) → js/modules/quiz.js -->
+    <!-- Test de los 500 días en pantalla completa, abierto desde su sección (js/modules/quiz.js) -->
     <div class="quiz" id="quiz-root" hidden></div>
 
-    <!-- Fiesta de los 500 días antes de revelar la página → js/modules/reveal.js -->
+    <!-- Celebración del deseo al completar el test (js/modules/reveal.js) -->
     <div class="reveal" id="reveal-root" hidden></div>
 
     <!-- Modal de recuerdos (lo construye js/modules/memoryModal.js) -->

@@ -1,6 +1,6 @@
 /* ============================================================
-   PARTICLES — Capa fija con corazones, pétalos, notas y destellos
-   (los elementos los crea js/modules/particles.js)
+   PARTICLES — Capa fija con polvo dorado, pétalos, notas y
+   destellos (los elementos los crea js/modules/particles.js)
    ============================================================ */
 
 .particles {
@@ -11,21 +11,22 @@
     overflow: hidden;
 }
 
-/* ---------- Corazones flotantes ---------- */
+/* ---------- Polvo dorado flotando ---------- */
 
-.p-heart {
+.p-dust {
     position: absolute;
     top: 0;
-    color: rgba(255, 255, 255, 0.7);
-    filter: drop-shadow(0 0 8px rgba(255, 20, 68, 0.6));
-    animation: pFloatUp 18s linear infinite;
+    background: radial-gradient(circle, #FFF6D9 0%, var(--clr-gold) 45%, rgba(255, 209, 102, 0) 75%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 209, 102, 0.8);
+    animation: pDustUp 12s linear infinite;
 }
 
-@keyframes pFloatUp {
-    0%   { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
-    12%  { opacity: 0.8; }
-    85%  { opacity: 0.8; }
-    100% { transform: translateY(-12vh) translateX(150px) rotate(360deg); opacity: 0; }
+@keyframes pDustUp {
+    0%   { transform: translateY(105vh) translateX(0) scale(1); opacity: 0; }
+    12%  { opacity: 0.9; }
+    60%  { opacity: 0.55; }
+    100% { transform: translateY(-12vh) translateX(90px) scale(0.4); opacity: 0; }
 }
 
 /* ---------- Pétalos cayendo ---------- */

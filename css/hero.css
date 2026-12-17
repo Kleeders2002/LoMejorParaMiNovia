@@ -37,6 +37,15 @@
     filter: drop-shadow(0 0 20px var(--clr-hot));
 }
 
+/* Línea fina dorada bajo el título */
+.hero__rule {
+    display: block;
+    width: 120px;
+    height: 1px;
+    margin: 0 auto 16px;
+    background: linear-gradient(90deg, rgba(255, 209, 102, 0), rgba(255, 209, 102, 0.85), rgba(255, 209, 102, 0));
+}
+
 .hero__sub {
     font-family: var(--font-hand);
     font-size: clamp(1.2rem, 3vw, 1.5rem);

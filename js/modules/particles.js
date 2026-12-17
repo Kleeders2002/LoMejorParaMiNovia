@@ -1,28 +1,28 @@
 /* ============================================================
    PARTICLES — Motor de partículas románticas.
-   Cada tipo (corazones, pétalos, notas, destellos) se define como
-   una fábrica de elementos + su ritmo en PARTICLE_SETTINGS.
+   Cada tipo (polvo dorado, pétalos, notas, destellos) se define
+   como una fábrica de elementos + su ritmo en PARTICLE_SETTINGS.
+   Todo son formas en CSS: sin emojis, para un acabado limpio.
    No conoce otros módulos. Devuelve una función stop() por limpieza.
    ============================================================ */
 
 import { PARTICLE_SETTINGS } from '../config.js';
 import { prefersReducedMotion } from '../utils.js';
 
-const HEART_EMOJIS = ['💖', '💕', '💗', '💘', '❤️', '💝', '💞', '💓', '💌'];
-const NOTE_GLYPHS = ['♪', '♫', '♬', '♭', '♮', '♯'];
+const NOTE_GLYPHS = ['♪', '♫', '♬'];
 
 const rand = (min, max) => min + Math.random() * (max - min);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 /** Fábricas: crean el elemento de cada tipo con su posición y ritmo aleatorios. */
 const FACTORIES = {
-    hearts() {
+    dust() {
         const el = document.createElement('div');
-        el.className = 'p-heart';
-        el.textContent = pick(HEART_EMOJIS);
+        el.className = 'p-dust';
         el.style.left = `${rand(0, 100)}%`;
-        el.style.fontSize = `${rand(18, 30)}px`;
-        el.style.animationDuration = `${rand(15, 23)}s`;
+        el.style.width = `${rand(3, 7)}px`;
+        el.style.height = el.style.width;
+        el.style.animationDuration = `${rand(9, 15)}s`;
         return el;
     },
 

@@ -37,8 +37,12 @@ export function createQuiz({ root, config, storagePrefix = null, persist = false
 
     /* ---------- Ayudantes ---------- */
 
-    function saveProgress() {
-        if (persist && storagePrefix) saveFlag(`${storagePrefix}.progress`, String(index));
+    /** Guarda el progreso: `completed` = número de preguntas ya respondidas.
+     *  El score viaja junto, así reanudar nunca cuenta un acierto doble. */
+    function saveProgress(completed) {
+        if (!persist || !storagePrefix) return;
+        saveFlag(`${storagePrefix}.progress`, String(completed));
+        saveFlag(`${storagePrefix}.score`, String(score));
     }
 
     function heartsSpans(answered) {
@@ -55,7 +59,7 @@ export function createQuiz({ root, config, storagePrefix = null, persist = false
 
     function goNext() {
         index += 1;
-        saveProgress();
+        saveProgress(index);
         if (index >= config.QUESTIONS.length) renderFinal();
         else renderQuestion(index);
     }
@@ -73,7 +77,7 @@ export function createQuiz({ root, config, storagePrefix = null, persist = false
         `;
         root.querySelector('.quiz__cta').addEventListener('click', () => {
             index = 0;
-            saveProgress();
+            saveProgress(0);
             renderQuestion(0);
         });
     }
@@ -123,6 +127,7 @@ export function createQuiz({ root, config, storagePrefix = null, persist = false
             const chosen = Number(btn.dataset.i);
             const right = chosen === item.correct;
             if (right) score += 1;
+            saveProgress(index + 1); // respondió: si cierra aquí, al volver se pasa a la siguiente
 
             btn.classList.add(right ? 'is-right' : 'is-wrong');
             options.forEach((other) => {
@@ -159,6 +164,7 @@ export function createQuiz({ root, config, storagePrefix = null, persist = false
             config: item,
             onWin: () => {
                 score += 1; // completar el juego también cuenta como acierto (máx. 10/10)
+                saveProgress(index + 1);
                 stage.querySelector('.quiz__feedback').hidden = false;
                 stage.querySelector('.quiz__cta--next').addEventListener('click', goNext);
             },
@@ -190,8 +196,12 @@ export function createQuiz({ root, config, storagePrefix = null, persist = false
     function begin() {
         root.hidden = false;
 
-        const saved = persist && storagePrefix ? Number(loadFlag(`${storagePrefix}.progress`) ?? '0') : 0;
-        index = Number.isFinite(saved) && saved >= 0 && saved <= config.QUESTIONS.length ? saved : 0;
+        if (persist && storagePrefix) {
+            const savedIndex = Number(loadFlag(`${storagePrefix}.progress`) ?? '0');
+            const savedScore = Number(loadFlag(`${storagePrefix}.score`) ?? '0');
+            index = Number.isFinite(savedIndex) && savedIndex >= 0 && savedIndex <= config.QUESTIONS.length ? savedIndex : 0;
+            score = Number.isFinite(savedScore) && savedScore >= 0 && savedScore <= config.QUESTIONS.length ? savedScore : 0;
+        }
 
         if (index >= config.QUESTIONS.length) renderFinal();
         else if (index > 0) renderQuestion(index);

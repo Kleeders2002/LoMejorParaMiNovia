@@ -84,7 +84,12 @@ export function createCalendar({ mount, firstMonth, lastMonth, initialMonth, spe
                 btn.className = 'cal__day cal__day--memory';
                 if (key === todayKey) btn.classList.add('cal__day--today');
                 btn.setAttribute('aria-label', `Ver recuerdo del ${formatLongDate(date)}`);
-                btn.innerHTML = `${d}<span class="cal__heart" aria-hidden="true">♥</span>`;
+                // Días con foto: la miniatura llena la casilla. Sin foto: corazón clásico.
+                btn.innerHTML = memory.thumb
+                    ? `<img class="cal__thumb" src="${memory.thumb}" alt="" loading="lazy" decoding="async">
+                       <span class="cal__daynum">${d}</span>
+                       <span class="cal__heart cal__heart--onphoto" aria-hidden="true">♥</span>`
+                    : `${d}<span class="cal__heart" aria-hidden="true">♥</span>`;
                 btn.addEventListener('click', () => onDaySelect(memory, date));
                 gridEl.appendChild(btn);
             } else {
